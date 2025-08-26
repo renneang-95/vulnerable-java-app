@@ -37,4 +37,5 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=renneang-95_vulnerable-java-app_379ae861-e769-4e03-b633-ce542020c5bb -Dsonar.projectName='vulnerable-java-app'
+          GITHUB_TOKEN: ${{ github.token }}
+        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=renneang-95_vulnerable-java-app_379ae861-e769-4e03-b633-ce542020c5bb -Dsonar.scm.revision="${GITHUB_SHA}" -Dsonar.projectName='vulnerable-java-app'
